@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Official afterword brand colours */
+  --aw-cherry: #af1718;
+  --aw-blush: #ffdce8;
+  --aw-mist: #b6dff8;
+
+  /* Supporting neutrals */
+  --aw-white: #ffffff;
+  --aw-surface-2: #f8f8f8;
+  --aw-ink: #1a1c1b;
+  --aw-ink-soft: #4a4e50;
+  --aw-line: #e2e3e1;
+  --aw-line-strong: #a9adad;
+  --aw-cherry-dark: #8a1011;
+  --aw-cherry-deep: #690005;
+  --aw-focus: #af1718;
+
+  --background: var(--aw-white);
+  --foreground: var(--aw-ink);
+  --card: var(--aw-white);
+  --card-foreground: var(--aw-ink);
+  --popover: var(--aw-white);
+  --popover-foreground: var(--aw-ink);
+  --primary: var(--aw-cherry);
+  --primary-foreground: var(--aw-white);
+  --secondary: var(--aw-surface-2);
+  --secondary-foreground: var(--aw-ink);
+  --muted: var(--aw-surface-2);
+  --muted-foreground: var(--aw-ink-soft);
+  --accent: var(--aw-blush);
+  --accent-foreground: var(--aw-cherry-deep);
+  --destructive: var(--aw-cherry);
+  --border: var(--aw-line);
+  --input: var(--aw-line);
+  --ring: var(--aw-cherry);
+  --radius: 0.75rem;
+}
+
+html.aw-contrast {
+  --aw-cherry: #8a1011;
+  --aw-ink-soft: #1a1c1b;
+  --aw-line: #4a4e50;
+  --aw-line-strong: #1a1c1b;
+  --aw-surface-2: #ffffff;
+  --aw-focus: #1a1c1b;
+}
+
+@theme inline {
+  --color-cherry: var(--aw-cherry);
+  --color-cherry-dark: var(--aw-cherry-dark);
+  --color-cherry-deep: var(--aw-cherry-deep);
+  --color-blush: var(--aw-blush);
+  --color-mist: var(--aw-mist);
+  --color-surface-2: var(--aw-surface-2);
+  --color-ink: var(--aw-ink);
+  --color-ink-soft: var(--aw-ink-soft);
+  --color-line: var(--aw-line);
+  --color-line-strong: var(--aw-line-strong);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+}
+
+@theme {
+  --text-h1: 2.125rem;
+  --text-h1--line-height: 2.625rem;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h1m: 1.625rem;
+  --text-h1m--line-height: 2.125rem;
+  --text-h1m--letter-spacing: -0.02em;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 2rem;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.625rem;
+  --text-h4: 0.9375rem;
+  --text-h4--line-height: 1.375rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1rem;
+  --text-stat: 2rem;
+  --text-stat--line-height: 2.375rem;
+  --text-stat--letter-spacing: -0.015em;
+  --shadow-card: 0 1px 2px rgba(26, 28, 27, 0.04);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 100%;
+  }
+  html.aw-text-large {
+    font-size: 115%;
+  }
+  html.aw-text-xl {
+    font-size: 130%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--aw-focus);
+    outline-offset: 2px;
+  }
+  .aw-on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+  html.aw-contrast :focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@layer components {
+  .aw-card {
+    background: var(--aw-white);
+    border: 1px solid var(--aw-line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .aw-card {
+      padding: 1.5rem;
+    }
+  }
+  .aw-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .aw-enter {
+    animation: aw-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .aw-pulse {
+    stroke-dasharray: 8 92;
+    animation: aw-travel 900ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Reading assistance: more air between lines, sections and cards */
+html.aw-reading p,
+html.aw-reading li,
+html.aw-reading dd {
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+html.aw-reading .aw-readable {
+  max-width: 60ch;
+}
+html.aw-reading .aw-card {
+  padding: 2rem;
+}
+html.aw-reading .aw-stack {
+  row-gap: 2rem;
+}
+
+@keyframes aw-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aw-travel {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html.aw-reduce-motion *,
+html.aw-reduce-motion *::before,
+html.aw-reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
